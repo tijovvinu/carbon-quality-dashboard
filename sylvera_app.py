@@ -128,7 +128,7 @@ def load_data(path):
 
 # ── Load ──────────────────────────────────────────────────────────────────────
 try:
-    df, quality_field_labels = load_data('/mnt/user-data/uploads/Voluntary-Registry-Offsets-Database--v2026-02.xlsx')
+    df, quality_field_labels = load_data('Voluntary-Registry-Offsets-Database--v2026-02.xlsx')
 except Exception as e:
     st.error(f"Could not load data: {e}")
     st.stop()
