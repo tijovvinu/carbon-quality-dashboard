@@ -128,7 +128,7 @@ def load_data(path):
 
 # ── Load ──────────────────────────────────────────────────────────────────────
 try:
-    df, quality_field_labels = load_data('Voluntary-Registry-Offsets-Database--v2026-02.xlsx')
+    df, quality_field_labels = load_data('/mnt/user-data/uploads/Voluntary-Registry-Offsets-Database--v2026-02.xlsx')
 except Exception as e:
     st.error(f"Could not load data: {e}")
     st.stop()
@@ -231,10 +231,13 @@ with tab1:
         st.subheader("Project Status Distribution")
         status_df = fdf['status'].value_counts().reset_index()
         status_df.columns = ['status', 'count']
-        fig3 = px.pie(status_df, values='count', names='status',
-                      color_discrete_sequence=px.colors.sequential.Greens_r,
-                      template='plotly_dark', hole=0.4)
-        fig3.update_layout(height=320, margin=dict(l=0, r=0, t=10, b=0))
+        status_df = status_df.sort_values('count', ascending=True)
+        fig3 = px.bar(status_df, x='count', y='status', orientation='h',
+                      color='count', color_continuous_scale='Greens',
+                      template='plotly_dark',
+                      labels={'count': 'Number of Projects', 'status': ''})
+        fig3.update_layout(height=320, margin=dict(l=0, r=0, t=10, b=0),
+                           coloraxis_showscale=False)
         st.plotly_chart(fig3, use_container_width=True)
 
     with col4:
